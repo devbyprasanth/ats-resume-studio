@@ -60,7 +60,7 @@
           "id": "sp-school",
           "name": "School Management Application",
           "bullets": [
-            "Engineered four interconnected role-based applications for students, parents, teachers, and admins across 10+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).",
+            "Engineered four interconnected role-based applications for students, parents, teachers, and admins across 15+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).",
             "Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.",
             "Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP."
           ]
