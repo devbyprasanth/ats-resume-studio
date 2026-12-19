@@ -5,7 +5,7 @@
     "fontSize": "10pt",
     "margin": 0.45,
     "lineSpacing": 1.12,
-    "headerAlign": "left",
+    "headerAlign": "center",
     "accentColor": "navy",
     "showContactLabels": true,
     "density": "normal",
@@ -26,13 +26,13 @@
   },
   "basics": {
     "fullName": "PRASANTH K",
-    "headline": "Flutter Developer | Mobile App Developer & AI Workflow Automation",
+    "headline": "Flutter Developer | Mobile App Developer | AI Workflow Automation",
     "email": "prasanthvj2222@gmail.com",
     "phone": "+91 6383568511",
     "location": "Tiruvannamalai, Tamil Nadu, India",
     "linkedin": "linkedin.com/in/prasanth-mca",
-    "github": "",
-    "website": ""
+    "github": "github.com/devbyprasanth",
+    "website": "prasanth.pages.dev"
   },
   "summary": "Flutter Developer with 3 years of experience building and shipping cross-platform Android, iOS, and Web apps across E-Commerce, School Management, Food Delivery, and Recruitment domains. Specialized in Dart, Flutter, Clean Architecture, BLoC, Provider, Riverpod, GetX, REST/GraphQL APIs, real-time messaging (Socket.IO, WebSockets, XMPP), and Lottie animations. Proficient in Firebase (Crashlytics, Push Notifications, Auth), analytics tools (Adjust, CleverTap, Microsoft Clarity, Amplitude), Google Play Store and Apple App Store releases, and internal AI R&D with n8n, RAG, LangChain, LLMs, Qdrant, and AI Agents.",
   "experience": [
@@ -49,18 +49,18 @@
           "id": "sp-ecommerce",
           "name": "E-commerce Application",
           "bullets": [
-            "Developed 2 e-commerce models: Traditional Shopping Method and Bargain-Based (Price Negotiation), serving 20,000+ users.",
+            "Developed 2 e-commerce models: Traditional Shopping and Bargain-Based (Price Negotiation).",
             "Enabled Razorpay and Cashfree payment gateways with WebView and Hosted Checkout flows for secure online checkout, payment verification, and seamless transactions.",
             "Deployed advanced analytics and marketing tools such as Adjust, CleverTap, and Microsoft Clarity, boosting retention by 30%.",
             "Implemented dynamic home screen templates with customizable layouts, interconnected Lottie animations with sound effects, and a promotional Spin the Wheel game, lifting engagement by 10%.",
-            "Integrated REST APIs across monolithic and microservices backends using Dio interceptors, token refresh handling, and Dio Cache Interceptor."
+            "Integrated REST APIs across monolithic and microservices backends using Dio interceptors."
           ]
         },
         {
           "id": "sp-school",
           "name": "School Management Application",
           "bullets": [
-            "Engineered four interconnected applications for students, parents, teachers, and admins across 10+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates), serving 5,000+ users.",
+            "Engineered four interconnected role-based applications for students, parents, teachers, and admins across 10+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).",
             "Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.",
             "Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP."
           ]
@@ -182,13 +182,18 @@
     },
     {
       "id": "skill-tools",
-      "category": "Developer Tools & IDEs",
-      "items": "Git, GitHub, Postman, Android Studio, VS Code, Xcode, Cursor, Kiro, Antigravity"
+      "category": "Developer Tools & Cloud",
+      "items": "Git, GitHub, Docker, Cloudflare, Postman"
+    },
+    {
+      "id": "skill-ides",
+      "category": "IDEs & AI Coding Tools",
+      "items": "Android Studio, VS Code, Xcode, Cursor, Kiro, Antigravity, Claude, Codex"
     },
     {
       "id": "skill-deploy",
       "category": "Build & Deployment",
-      "items": "APK, AAB, IPA, Google Play Console, Apple App Store Connect, TestFlight"
+      "items": "APK, AAB, IPA, CI/CD, Google Play Console, Apple App Store Connect, TestFlight"
     }
   ],
   "certifications": [],

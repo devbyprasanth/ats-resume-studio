@@ -548,12 +548,19 @@ function renderPaperPreview() {
     b.location ? wrapItem(showLabels ? `<strong>Location:</strong> ${makeLink(b.location, 'map')}` : makeLink(b.location, 'map')) : '',
     b.linkedin ? wrapItem(showLabels ? `<strong>LinkedIn:</strong> ${makeLink(b.linkedin, 'web')}` : makeLink(b.linkedin, 'web')) : '',
     b.github ? wrapItem(showLabels ? `<strong>GitHub:</strong> ${makeLink(b.github, 'web')}` : makeLink(b.github, 'web')) : '',
-    b.website ? wrapItem(showLabels ? `<strong>Web:</strong> ${makeLink(b.website, 'web')}` : makeLink(b.website, 'web')) : ''
+    b.website ? wrapItem(showLabels ? `<strong>Portfolio:</strong> ${makeLink(b.website, 'web')}` : makeLink(b.website, 'web')) : ''
   ].filter(Boolean);
+
+  const secondaryLinesHtml = [];
+  for (let i = 0; i < secondaryContacts.length; i += 2) {
+    secondaryLinesHtml.push(
+      `<div class="rp-contact-line">${secondaryContacts.slice(i, i + 2).join('<span class="rp-sep">|</span>')}</div>`
+    );
+  }
 
   const contactLinesHtml = [
     primaryContacts.length ? `<div class="rp-contact-line">${primaryContacts.join('<span class="rp-sep">|</span>')}</div>` : '',
-    secondaryContacts.length ? `<div class="rp-contact-line">${secondaryContacts.join('<span class="rp-sep">|</span>')}</div>` : ''
+    ...secondaryLinesHtml
   ].filter(Boolean).join('');
 
   const headerHtml = `
