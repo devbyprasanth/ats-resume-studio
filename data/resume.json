@@ -1,0 +1,203 @@
+{
+  "settings": {
+    "pageSize": "a4",
+    "fontFamily": "lmodern",
+    "fontSize": "10pt",
+    "margin": 0.45,
+    "lineSpacing": 1.12,
+    "headerAlign": "left",
+    "accentColor": "navy",
+    "showContactLabels": true,
+    "density": "normal",
+    "showSummary": true,
+    "showExperience": true,
+    "showSkills": true,
+    "showEducation": true,
+    "showAchievements": true,
+    "showCertifications": false,
+    "sectionOrder": [
+      "summary",
+      "skills",
+      "experience",
+      "education",
+      "achievements",
+      "certifications"
+    ]
+  },
+  "basics": {
+    "fullName": "PRASANTH K",
+    "headline": "Flutter Developer | Mobile App Developer & AI Workflow Automation",
+    "email": "prasanthvj2222@gmail.com",
+    "phone": "+91 6383568511",
+    "location": "Tiruvannamalai, Tamil Nadu, India",
+    "linkedin": "linkedin.com/in/prasanth-mca",
+    "github": "",
+    "website": ""
+  },
+  "summary": "Flutter Developer with 3 years of experience building and shipping cross-platform Android, iOS, and Web apps across E-Commerce, School Management, Food Delivery, and Recruitment domains. Specialized in Dart, Flutter, Clean Architecture, BLoC, Provider, Riverpod, GetX, REST/GraphQL APIs, real-time messaging (Socket.IO, WebSockets, XMPP), and Lottie animations. Proficient in Firebase (Crashlytics, Push Notifications, Auth), analytics tools (Adjust, CleverTap, Microsoft Clarity, Amplitude), Google Play Store and Apple App Store releases, and internal AI R&D with n8n, RAG, LangChain, LLMs, Qdrant, and AI Agents.",
+  "experience": [
+    {
+      "id": "exp-piccosoft",
+      "role": "Mobile App Developer (Flutter)",
+      "company": "Piccosoft Software Labs India Private Limited",
+      "location": "Tiruvannamalai, Tamil Nadu, India",
+      "startDate": "Nov 2023",
+      "endDate": "Present",
+      "bullets": [],
+      "subProjects": [
+        {
+          "id": "sp-ecommerce",
+          "name": "E-commerce Application",
+          "bullets": [
+            "Developed 2 e-commerce models: Traditional Shopping Method and Bargain-Based (Price Negotiation), serving 20,000+ users.",
+            "Enabled Razorpay and Cashfree payment gateways with WebView and Hosted Checkout flows for secure online checkout, payment verification, and seamless transactions.",
+            "Deployed advanced analytics and marketing tools such as Adjust, CleverTap, and Microsoft Clarity, boosting retention by 30%.",
+            "Implemented dynamic home screen templates with customizable layouts, interconnected Lottie animations with sound effects, and a promotional Spin the Wheel game, lifting engagement by 10%.",
+            "Integrated REST APIs across monolithic and microservices backends using Dio interceptors, token refresh handling, and Dio Cache Interceptor."
+          ]
+        },
+        {
+          "id": "sp-school",
+          "name": "School Management Application",
+          "bullets": [
+            "Engineered four interconnected applications for students, parents, teachers, and admins across 10+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates), serving 5,000+ users.",
+            "Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.",
+            "Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP."
+          ]
+        },
+        {
+          "id": "sp-restaurant",
+          "name": "Restaurant & Food Delivery Application",
+          "bullets": [
+            "Built a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.",
+            "Secured user access and app stability with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics (maintaining a 99.5% crash-free rate), push notifications, order status, and stock updates."
+          ]
+        },
+        {
+          "id": "sp-jobportal",
+          "name": "Job Portal & Recruitment Application",
+          "bullets": [
+            "Created a multi-role Job Portal for candidates and recruiters using role-based authentication.",
+            "Implemented real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates."
+          ]
+        },
+        {
+          "id": "sp-ai-assistant",
+          "name": "AI-Powered Company Assistant Application (Internal R&D Project)",
+          "bullets": [
+            "Developed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.",
+            "Orchestrated complete AI workflows using n8n, RAG, LangChain, LLMs, Qdrant, Google Gemini AI, and API calls to analyze uploaded documents and generate relevant answers.",
+            "Designed and built the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display)."
+          ]
+        },
+        {
+          "id": "sp-ai-workflow",
+          "name": "AI Workflow Automation Application (Internal R&D Project)",
+          "bullets": [
+            "Architected an AI-powered resume screening workflow using n8n and LLMs to evaluate candidate resumes against job requirements and trigger automated acceptance or rejection emails.",
+            "Automated duplicate application detection, candidate status updates, and admin alerts through n8n workflows."
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [],
+  "education": [
+    {
+      "id": "edu-mca",
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "Bharath Institute Faculty of Arts and Science College",
+      "location": "Bharath University",
+      "startDate": "2021",
+      "endDate": "2023",
+      "gpa": "93%",
+      "details": ""
+    },
+    {
+      "id": "edu-bca",
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "institution": "Shanmuga Industries Arts and Science College",
+      "location": "Thiruvalluvar University",
+      "startDate": "2018",
+      "endDate": "2021",
+      "gpa": "75%",
+      "details": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-mobile",
+      "category": "Core",
+      "items": "Dart, Flutter, HTML, CSS, JavaScript"
+    },
+    {
+      "id": "skill-arch",
+      "category": "State Management & Architecture",
+      "items": "Provider, BLoC, Riverpod, GetX, Clean Architecture, MVVM, MVC"
+    },
+    {
+      "id": "skill-net",
+      "category": "Networking & APIs",
+      "items": "REST API, GraphQL, Dio Interceptors, Dio Cache Interceptor"
+    },
+    {
+      "id": "skill-realtime",
+      "category": "Real-Time Communication",
+      "items": "Socket.IO, WebSockets, XMPP"
+    },
+    {
+      "id": "skill-storage",
+      "category": "Local Storage",
+      "items": "SharedPreferences, SQLite, Hive"
+    },
+    {
+      "id": "skill-firebase",
+      "category": "Firebase",
+      "items": "Firebase Authentication, Crashlytics, Analytics, Performance Monitoring, FCM, Firestore"
+    },
+    {
+      "id": "skill-analytics",
+      "category": "Analytics & Attribution",
+      "items": "Adjust, CleverTap, Amplitude, Microsoft Clarity, Meta Pixel, iOS App Tracking Transparency (ATT)"
+    },
+    {
+      "id": "skill-payments",
+      "category": "Payment Gateways",
+      "items": "Razorpay, Cashfree"
+    },
+    {
+      "id": "skill-maps",
+      "category": "Maps & Deep Linking",
+      "items": "Google Maps & Places API, Geocoding, Deep Linking (App Links)"
+    },
+    {
+      "id": "skill-security",
+      "category": "App Security",
+      "items": "FreeRASP (Tamper Protection), Data Encryption (Crypto), Code Obfuscation & Shrinking (R8 / ProGuard)"
+    },
+    {
+      "id": "skill-ai",
+      "category": "AI & Workflow Automation",
+      "items": "n8n, LangChain, LLMs, RAG, Qdrant, AI Agents"
+    },
+    {
+      "id": "skill-tools",
+      "category": "Developer Tools & IDEs",
+      "items": "Git, GitHub, Postman, Android Studio, VS Code, Xcode, Cursor, Kiro, Antigravity"
+    },
+    {
+      "id": "skill-deploy",
+      "category": "Build & Deployment",
+      "items": "APK, AAB, IPA, Google Play Console, Apple App Store Connect, TestFlight"
+    }
+  ],
+  "certifications": [],
+  "achievements": [
+    {
+      "id": "ach-1",
+      "title": "First Prize - Web Designing Competition",
+      "date": "May 2023",
+      "description": "Won 1st place at the Symposium event hosted by King's Engineering College."
+    }
+  ]
+}

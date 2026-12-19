@@ -1,0 +1,16 @@
+{
+  "name": "ats-resume-studio",
+  "version": "1.0.0",
+  "description": "Interactive ATS-friendly LaTeX resume builder, PDF compiler, and ATS analyzer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/ats.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfjs-dist": "^4.10.38",
+    "playwright-core": "^1.66.0"
+  }
+}

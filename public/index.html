@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume Studio — LaTeX Builder & ATS Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-logo">ATS</div>
+      <div>
+        <h1>ATS Resume Studio</h1>
+        <p class="brand-sub">LaTeX Resume Builder · PDF Compiler · ATS Parser</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="compilerBadge" class="badge badge-muted">Checking compiler...</span>
+      <button id="atsBadgeBtn" class="badge badge-score" title="Open ATS Analyzer">
+        ATS Score: <strong id="headerAtsScore">--</strong>/100
+      </button>
+
+      <div class="btn-group">
+        <label class="btn btn-ghost" title="Import saved resume JSON">
+          Import JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="exportJsonBtn" class="btn btn-ghost" title="Export resume data as JSON">Export JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <main class="workspace">
+    <!-- LEFT PANE: STRUCTURED EDITOR -->
+    <section class="pane editor-pane no-print">
+      <nav class="section-tabs" id="editorTabs">
+        <button class="tab-btn active" data-editor-tab="layout">Layout &amp; Fonts</button>
+        <button class="tab-btn" data-editor-tab="basics">Basics</button>
+        <button class="tab-btn" data-editor-tab="experience">Experience</button>
+        <button class="tab-btn" data-editor-tab="skills">Skills</button>
+        <button class="tab-btn" data-editor-tab="education">Education &amp; Certs</button>
+      </nav>
+
+      <div class="editor-scroll" id="editorContent">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: PREVIEW / LATEX / ATS ANALYZER -->
+    <section class="pane preview-pane">
+      <nav class="section-tabs right-tabs no-print" id="rightTabs">
+        <button class="tab-btn active" data-right-tab="preview">Live Resume Preview</button>
+        <button class="tab-btn" data-right-tab="compiled-pdf">Compiled LaTeX PDF</button>
+        <button class="tab-btn" data-right-tab="ats">ATS Analyzer &amp; PDF Check</button>
+      </nav>
+
+      <!-- TAB 1: LIVE HTML PAPER PREVIEW (ALSO USED FOR CLEAN BROWSER PRINT-TO-PDF) -->
+      <div class="right-panel active" id="panel-preview">
+        <div class="preview-toolbar no-print">
+          <span id="previewFontMeta">Single-column ATS-safe layout preview (auto-syncs as you type)</span>
+          <span id="saveStatus" class="save-status">Saved locally</span>
+        </div>
+        <div class="paper-stage" id="paperStage">
+          <article class="resume-paper a4"></article>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPILED LATEX PDF VIEWER -->
+      <div class="right-panel no-print" id="panel-compiled-pdf">
+        <div class="preview-toolbar">
+          <span id="compiledPdfMeta">Compile LaTeX to preview the generated PDF document.</span>
+          <div class="btn-group">
+            <button id="recompileBtn2" class="btn btn-primary btn-sm">Compile LaTeX PDF</button>
+            <a id="directDownloadPdfLink" class="btn btn-secondary btn-sm disabled" href="/api/download-pdf">Download PDF</a>
+          </div>
+        </div>
+        <div class="pdf-frame-wrap">
+          <div id="pdfPlaceholder" class="empty-state">
+            <h3>No Compiled LaTeX PDF Yet</h3>
+            <p>Click <strong>Compile LaTeX PDF</strong> to compile your <code>.tex</code> into a vector, ATS-parseable PDF and inspect its extracted text layer.</p>
+          </div>
+          <iframe id="compiledPdfFrame" class="pdf-frame hidden" title="Compiled Resume PDF"></iframe>
+        </div>
+      </div>
+
+      <!-- TAB 3: ATS ANALYZER & PDF CHECKER -->
+      <div class="right-panel no-print" id="panel-ats">
+        <div class="ats-container">
+          <div class="ats-top-grid">
+            <div class="ats-score-card">
+              <div class="score-ring" id="scoreRing">
+                <span id="atsScoreBig">--</span>
+                <small>/ 100</small>
+              </div>
+              <div class="score-summary">
+                <h3 id="atsVerdictTitle">ATS Readiness</h3>
+                <p id="atsVerdictSub">Real-time parseability, impact &amp; keyword audit.</p>
+                <div class="mini-stats" id="atsMiniStats"></div>
+              </div>
+            </div>
+
+            <div class="jd-card">
+              <div class="jd-header">
+                <h3>Target Job Description (Optional)</h3>
+                <button id="runAtsBtn" class="btn btn-primary btn-sm">Analyze JD Match</button>
+              </div>
+              <textarea
+                id="jdInput"
+                class="jd-textarea"
+                placeholder="Paste a job description here to compare keywords, see missing skills, and boost your ATS match score..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div id="jdResultsCard" class="ats-card hidden">
+            <h3>Job Description Keyword Match: <span id="jdMatchPct">0%</span></h3>
+            <div class="kw-columns">
+              <div>
+                <h4 class="kw-title good">Matched Keywords (<span id="matchedCount">0</span>)</h4>
+                <div id="matchedChips" class="chip-list"></div>
+              </div>
+              <div>
+                <h4 class="kw-title warn">Missing Keywords (<span id="missingCount">0</span>)</h4>
+                <div id="missingChips" class="chip-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ats-two-col">
+            <div class="ats-card">
+              <h3>ATS Audit Checks</h3>
+              <div id="atsChecksList" class="checks-list"></div>
+            </div>
+
+            <div class="ats-card">
+              <h3>Recommendations</h3>
+              <ul id="atsRecommendations" class="rec-list"></ul>
+              <div id="pdfIntegrityBox" class="integrity-box"></div>
+            </div>
+          </div>
+
+          <div class="ats-card">
+            <div class="jd-header">
+              <div>
+                <h3>Extracted PDF Text ("What ATS Software Sees")</h3>
+                <p class="muted-small">Verify that every word, email, link, and bullet extracts cleanly in linear reading order.</p>
+              </div>
+              <label class="btn btn-secondary btn-sm">
+                Test Any Uploaded .pdf
+                <input id="uploadPdfTestInput" type="file" accept="application/pdf,.pdf" hidden />
+              </label>
+            </div>
+            <pre id="extractedPdfPre" class="extracted-pre">Compile your LaTeX PDF (or upload any PDF) to inspect the raw text extracted from the PDF text layer.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
