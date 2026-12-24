@@ -1,4 +1,4 @@
-# ATS Resume Studio
+# ATS Resume Studio (Vibe coding)
 
 Interactive **ATS-friendly LaTeX Resume Builder**, **PDF Compiler**, and **ATS Resume & Job Description Analyzer**.
 
