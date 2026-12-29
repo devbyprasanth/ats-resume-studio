@@ -39,6 +39,7 @@ const FONT_CATALOG = [
 const SECTION_META = {
   summary: { label: 'Professional Summary', toggleKey: 'showSummary' },
   experience: { label: 'Experience', toggleKey: 'showExperience' },
+  projects: { label: 'Personal Projects', toggleKey: 'showProjects' },
   skills: { label: 'Skills', toggleKey: 'showSkills' },
   education: { label: 'Education', toggleKey: 'showEducation' },
   achievements: { label: 'Achievements', toggleKey: 'showAchievements' },
@@ -155,7 +156,7 @@ function renderEditor() {
   if (tab === 'layout') {
     const s = r.settings || {};
     const activeFontId = s.fontFamily || 'sourcesanspro';
-    const fullOrder = ['summary', 'experience', 'skills', 'education', 'achievements', 'certifications'];
+    const fullOrder = ['summary', 'experience', 'projects', 'skills', 'education', 'achievements', 'certifications'];
     const filteredSaved = Array.isArray(s.sectionOrder) ? s.sectionOrder.filter((k) => SECTION_META[k]) : [];
     const currentOrder = filteredSaved.length
       ? [...filteredSaved, ...fullOrder.filter((k) => !filteredSaved.includes(k))]
@@ -372,9 +373,8 @@ function renderEditor() {
           </div>
           <div class="form-grid">
             <div class="field full"><label>Project Name</label><input data-arr="projects.${i}.name" value="${escapeHtml(proj.name)}" /></div>
-            <div class="field"><label>Tech Stack</label><input data-arr="projects.${i}.techStack" value="${escapeHtml(proj.techStack)}" /></div>
-            <div class="field"><label>Year / Date</label><input data-arr="projects.${i}.date" value="${escapeHtml(proj.date)}" /></div>
-            <div class="field full"><label>GitHub / Live URL</label><input data-arr="projects.${i}.link" value="${escapeHtml(proj.link)}" /></div>
+            <div class="field full"><label>Website URL</label><input data-arr="projects.${i}.link" value="${escapeHtml(proj.link)}" /></div>
+            <div class="field full"><label>Android APK URL (optional)</label><input data-arr="projects.${i}.androidLink" value="${escapeHtml(proj.androidLink)}" /></div>
           </div>
           <div class="bullets-wrap">
             <div class="card-header" style="margin-bottom:4px;">
@@ -620,20 +620,34 @@ function renderPaperPreview() {
     }
     if (key === 'projects' && s.showProjects !== false && (r.projects || []).length) {
       sectionGroups.push({
-        title: 'Projects',
-        items: r.projects.map((p) => `
+        title: 'Personal Projects',
+        items: r.projects.map((p) => {
+          const projBullets = (p.bullets || []).filter(Boolean).map((bl) => `<li>${escapeHtml(bl)}</li>`);
+          const linkParts = [];
+          if ((p.link || '').trim()) {
+            const cleanLink = String(p.link).trim();
+            linkParts.push(`<span class="rp-bold">Live:</span> <a href="${escapeHtml(toHref(cleanLink))}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;">${escapeHtml(cleanLink)}</a>`);
+          }
+          if ((p.androidLink || '').trim()) {
+            const cleanApk = String(p.androidLink).trim();
+            linkParts.push(`<span class="rp-bold">Android:</span> <a href="${escapeHtml(toHref(cleanApk))}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;">Download APK</a>`);
+          }
+          if (linkParts.length) {
+            projBullets.push(`<li>${linkParts.join('<span class="rp-sep"> | </span>')}</li>`);
+          }
+          return `
           <div class="rp-entry">
             <div class="rp-row">
               <span>
                 <span class="rp-bold">${escapeHtml(p.name)}</span>
                 ${p.techStack ? ` | <span class="rp-italic">${escapeHtml(p.techStack)}</span>` : ''}
-                ${p.link ? ` | <span>${escapeHtml(p.link)}</span>` : ''}
               </span>
               <span>${escapeHtml(p.date)}</span>
             </div>
-            ${(p.bullets || []).filter(Boolean).length ? `<ul class="rp-bullets">${p.bullets.filter(Boolean).map((bl) => `<li>${escapeHtml(bl)}</li>`).join('')}</ul>` : ''}
+            ${projBullets.length ? `<ul class="rp-bullets">${projBullets.join('')}</ul>` : ''}
           </div>
-        `),
+        `;
+        }),
         wrapTag: 'div'
       });
     }
@@ -1210,7 +1224,7 @@ el.editorContent.addEventListener('drop', (e) => {
 
   if (fromIdx !== insertIdx) {
     if (dragCtx.kind === 'section') {
-      const fullOrder = ['summary', 'experience', 'skills', 'education', 'achievements', 'certifications'];
+      const fullOrder = ['summary', 'experience', 'projects', 'skills', 'education', 'achievements', 'certifications'];
       const filteredSaved = Array.isArray(state.resume.settings.sectionOrder)
         ? state.resume.settings.sectionOrder.filter((k) => SECTION_META[k])
         : [];
@@ -1338,6 +1352,11 @@ async function init() {
 
     renderEditor();
     renderPaperPreview();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (state.resume) renderPaperPreview();
+      });
+    }
     await runAtsAnalysis();
   } catch (err) {
     showToast('Failed to initialize app: ' + err.message, true);

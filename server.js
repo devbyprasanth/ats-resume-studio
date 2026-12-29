@@ -3,7 +3,11 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const { DEFAULT_RESUME } = require('./data/sampleResume');
-const { generateLatex } = require('./lib/latexGenerator');
+function getGenerateLatex() {
+  const modPath = require.resolve('./lib/latexGenerator');
+  delete require.cache[modPath];
+  return require('./lib/latexGenerator').generateLatex;
+}
 const { analyzeResume } = require('./lib/atsAnalyzer');
 
 const app = express();
@@ -143,7 +147,7 @@ app.get('/api/status', (_req, res) => {
 
 app.get('/api/resume', (_req, res) => {
   const resume = loadSavedResume();
-  const latexCode = generateLatex(resume);
+  const latexCode = getGenerateLatex()(resume);
   res.json({ resume, latexCode });
 });
 
@@ -154,7 +158,7 @@ app.post('/api/resume', (req, res) => {
       return res.status(400).json({ error: 'Invalid resume payload' });
     }
     saveResume(resume);
-    const latexCode = generateLatex(resume);
+    const latexCode = getGenerateLatex()(resume);
     res.json({ ok: true, resume, latexCode });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -164,13 +168,13 @@ app.post('/api/resume', (req, res) => {
 app.post('/api/reset-sample', (_req, res) => {
   const fresh = JSON.parse(JSON.stringify(DEFAULT_RESUME));
   saveResume(fresh);
-  res.json({ ok: true, resume: fresh, latexCode: generateLatex(fresh) });
+  res.json({ ok: true, resume: fresh, latexCode: getGenerateLatex()(fresh) });
 });
 
 app.post('/api/generate-tex', (req, res) => {
   try {
     const resume = req.body?.resume || loadSavedResume();
-    const latexCode = generateLatex(resume);
+    const latexCode = getGenerateLatex()(resume);
     res.json({ latexCode });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -219,7 +223,7 @@ app.post('/api/compile-pdf', async (req, res) => {
     const resume = req.body?.resume;
     let latexCode = req.body?.latexCode;
     if (!latexCode && resume) {
-      latexCode = generateLatex(resume);
+      latexCode = getGenerateLatex()(resume);
     }
     if (!latexCode) {
       return res.status(400).json({ error: 'No LaTeX code or resume data provided.' });
@@ -282,7 +286,7 @@ app.get('/api/download-pdf', (req, res) => {
 app.post('/api/analyze-ats', (req, res) => {
   try {
     const resume = req.body?.resume || loadSavedResume();
-    const latexCode = req.body?.latexCode || generateLatex(resume);
+    const latexCode = req.body?.latexCode || getGenerateLatex()(resume);
     const jobDescription = req.body?.jobDescription || '';
     const extractedPdfText = req.body?.extractedPdfText || '';
 

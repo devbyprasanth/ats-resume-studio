@@ -11,6 +11,7 @@
     "density": "normal",
     "showSummary": true,
     "showExperience": true,
+    "showProjects": true,
     "showSkills": true,
     "showEducation": true,
     "showAchievements": true,
@@ -19,14 +20,15 @@
       "summary",
       "skills",
       "experience",
+      "projects",
       "education",
       "achievements",
       "certifications"
     ]
   },
   "basics": {
-    "fullName": "PRASANTH K",
-    "headline": "Flutter Developer | Mobile App Developer | AI Workflow Automation",
+    "fullName": "PRASANTH KARUNAKARAN",
+    "headline": "Flutter Developer | Mobile Application Developer",
     "email": "prasanthvj2222@gmail.com",
     "phone": "+91 6383568511",
     "location": "Tiruvannamalai, Tamil Nadu, India",
@@ -34,34 +36,36 @@
     "github": "github.com/devbyprasanth",
     "website": "prasanth.pages.dev"
   },
-  "summary": "Flutter Developer with 3 years of experience building and shipping cross-platform Android, iOS, and Web apps across E-Commerce, School Management, Food Delivery, and Recruitment domains. Specialized in Dart, Flutter, Clean Architecture, BLoC, Provider, Riverpod, GetX, REST/GraphQL APIs, real-time messaging (Socket.IO, WebSockets, XMPP), and Lottie animations. Proficient in Firebase (Crashlytics, Push Notifications, Auth), analytics tools (Adjust, CleverTap, Microsoft Clarity, Amplitude), Google Play Store and Apple App Store releases, and internal AI R&D with n8n, RAG, LangChain, LLMs, Qdrant, and AI Agents.",
+  "summary": "Flutter Developer with 3+ years of experience building 15+ cross-platform apps for Android, iOS, and Web across E-Commerce, EdTech, and Food Delivery. Skilled in Clean Architecture, reusable UI, BLoC, Riverpod, Provider, REST APIs, payment gateways, analytics, and Lottie animations. Experienced in debugging, app security, Play Store and App Store releases, and working closely with UI/UX, backend, and QA teams, while exploring AI workflow automation using n8n.",
   "experience": [
     {
       "id": "exp-piccosoft",
-      "role": "Mobile App Developer (Flutter)",
+      "role": "Software Developer",
       "company": "Piccosoft Software Labs India Private Limited",
       "location": "Tiruvannamalai, Tamil Nadu, India",
       "startDate": "Nov 2023",
-      "endDate": "Present",
+      "endDate": "Dec 2026",
       "bullets": [],
       "subProjects": [
         {
           "id": "sp-ecommerce",
-          "name": "E-commerce Application",
+          "name": "E-Commerce Application",
           "bullets": [
-            "Developed 2 e-commerce models: Traditional Shopping and Bargain-Based (Price Negotiation).",
-            "Enabled Razorpay and Cashfree payment gateways with WebView and Hosted Checkout flows for secure online checkout, payment verification, and seamless transactions.",
+            "Developed 2 e-commerce models—Traditional Shopping and Bargain-Based (Price Negotiation)—across monolithic and microservices backends.",
+            "Integrated 2 payment gateways (Razorpay and Cashfree) for secure online payments and transaction verification.",
             "Deployed advanced analytics and marketing tools such as Adjust, CleverTap, and Microsoft Clarity, boosting retention by 30%.",
             "Implemented dynamic home screen templates with customizable layouts, interconnected Lottie animations with sound effects, and a promotional Spin the Wheel game, lifting engagement by 10%.",
-            "Integrated REST APIs across monolithic and microservices backends using Dio interceptors."
+            "Enhanced UX with App Quick Actions, Coach Marks, and dynamic splash screens (images and Lottie animations); reduced app size by ~50% (65 MB to 32 MB) and maintained 99.5% crash-free stability.",
+            "Built custom reusable Flutter widgets, UI animations, Dart extension methods, and a centralized theme system to update colors and styling globally from a single place.",
+            "Secured app via FreeRASP across 5 threat checks: tampering, root, emulators, debuggers, and untrusted apps."
           ]
         },
         {
           "id": "sp-school",
           "name": "School Management Application",
           "bullets": [
-            "Engineered four interconnected role-based applications for students, parents, teachers, and admins across 15+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).",
-            "Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.",
+            "Engineered 4 interconnected role-based applications for students, parents, teachers, and admins across 30+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).",
+            "Delivered interactive 3D visualizations and third-party educational games using WebView to create engaging learning experiences.",
             "Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP."
           ]
         },
@@ -69,25 +73,17 @@
           "id": "sp-restaurant",
           "name": "Restaurant & Food Delivery Application",
           "bullets": [
-            "Built a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.",
-            "Secured user access and app stability with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics (maintaining a 99.5% crash-free rate), push notifications, order status, and stock updates."
-          ]
-        },
-        {
-          "id": "sp-jobportal",
-          "name": "Job Portal & Recruitment Application",
-          "bullets": [
-            "Created a multi-role Job Portal for candidates and recruiters using role-based authentication.",
-            "Implemented real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates."
+            "Created a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.",
+            "Maintained app stability and secure access with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics, push notifications, order status, and stock updates."
           ]
         },
         {
           "id": "sp-ai-assistant",
           "name": "AI-Powered Company Assistant Application (Internal R&D Project)",
           "bullets": [
-            "Developed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.",
+            "Programmed an AI-powered mobile application that analyzes 15+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.",
             "Orchestrated complete AI workflows using n8n, RAG, LangChain, LLMs, Qdrant, Google Gemini AI, and API calls to analyze uploaded documents and generate relevant answers.",
-            "Designed and built the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display)."
+            "Designed and developed the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display)."
           ]
         },
         {
@@ -101,7 +97,34 @@
       ]
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": "proj-trustcart",
+      "name": "TrustCart — E-Commerce Application",
+      "techStack": "",
+      "link": "trustcart-store.pages.dev",
+      "androidLink": "https://github.com/devbyprasanth/trustcart/releases/download/latest/app-release.apk",
+      "date": "2026",
+      "bullets": [
+        "Created a cross-platform e-commerce app (Web & Android) with product search, category filtering, premium offer badges, and cart management.",
+        "Integrated Firebase OTP Authentication, Google Sign-In, and an interactive factory-to-delivery view in the Profile module.",
+        "Streamlined automated CI/CD deployment to Cloudflare Pages (Web) and GitHub Releases (Android APK)."
+      ]
+    },
+    {
+      "id": "proj-portfolio",
+      "name": "Developer Portfolio Website",
+      "techStack": "",
+      "link": "prasanth.pages.dev",
+      "androidLink": "https://github.com/devbyprasanth/prasanth-portfolio/releases/latest/download/app-release.apk",
+      "date": "2026",
+      "bullets": [
+        "Launched a responsive cross-platform portfolio (Android, iOS, and Web) with light/dark theme support, interactive project cards, searchable skills, and resume PDF access.",
+        "Automated contact inquiries by connecting the form to an n8n webhook that saves submissions to a spreadsheet and sends automated email notifications.",
+        "Deployed CI/CD pipelines on Cloudflare Pages for automated builds and live updates."
+      ]
+    }
+  ],
   "education": [
     {
       "id": "edu-mca",
@@ -128,7 +151,7 @@
     {
       "id": "skill-mobile",
       "category": "Core",
-      "items": "Dart, Flutter, HTML, CSS, JavaScript"
+      "items": "Dart, Flutter"
     },
     {
       "id": "skill-arch",
@@ -138,7 +161,7 @@
     {
       "id": "skill-net",
       "category": "Networking & APIs",
-      "items": "REST API, GraphQL, Dio Interceptors, Dio Cache Interceptor"
+      "items": "REST API, JSON, Dio Interceptors, Dio Cache Interceptor"
     },
     {
       "id": "skill-realtime",
@@ -153,12 +176,12 @@
     {
       "id": "skill-firebase",
       "category": "Firebase",
-      "items": "Firebase Authentication, Crashlytics, Analytics, Performance Monitoring, FCM, Firestore"
+      "items": "Firebase Authentication, FCM (Cloud Messaging), Crashlytics, Analytics, Performance Monitoring, Firestore"
     },
     {
       "id": "skill-analytics",
       "category": "Analytics & Attribution",
-      "items": "Adjust, CleverTap, Amplitude, Microsoft Clarity, Meta Pixel, iOS App Tracking Transparency (ATT)"
+      "items": "Adjust, CleverTap, Amplitude, Microsoft Clarity, Meta Pixel, iOS ATT"
     },
     {
       "id": "skill-payments",
@@ -173,7 +196,7 @@
     {
       "id": "skill-security",
       "category": "App Security",
-      "items": "FreeRASP (Tamper Protection), Data Encryption (Crypto), Code Obfuscation & Shrinking (R8 / ProGuard)"
+      "items": "FreeRASP (Tamper Protection), Data Encryption (Crypto), R8/ProGuard Code Obfuscation"
     },
     {
       "id": "skill-ai",
@@ -188,12 +211,17 @@
     {
       "id": "skill-ides",
       "category": "IDEs & AI Coding Tools",
-      "items": "Android Studio, VS Code, Xcode, Cursor, Kiro, Antigravity, Claude, Codex"
+      "items": "Android Studio, VS Code, Xcode, Antigravity"
     },
     {
       "id": "skill-deploy",
       "category": "Build & Deployment",
-      "items": "APK, AAB, IPA, CI/CD, Google Play Console, Apple App Store Connect, TestFlight"
+      "items": "CI/CD, Google Play Console, Apple App Store Connect, TestFlight"
+    },
+    {
+      "id": "skill-uiux",
+      "category": "UI/UX & Design Tools",
+      "items": "UI/UX Design, Figma, Adobe XD"
     }
   ],
   "certifications": [],

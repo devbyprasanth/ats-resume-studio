@@ -681,11 +681,15 @@ html, body {
 }
 
 .rp-entry {
-  margin-bottom: 8px;
+  margin-bottom: 5px;
+}
+
+.rp-entry:last-child {
+  margin-bottom: 0;
 }
 
 .rp-subproject {
-  margin-top: 4px;
+  margin-top: 5px;
   margin-left: 0.16in;
 }
 
